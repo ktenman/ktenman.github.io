@@ -137,7 +137,7 @@ map.addEventListener('click',e=>{const a=e.target.closest('a[data-c]');if(!a||!m
  c.showPopover();c.focus({preventScroll:true})});
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&menu.showPopover&&e.target.closest('a[href^="#"]'))c.hidePopover()});
 if(!menu.showPopover)$('.mbtn').addEventListener('click',()=>menu.classList.toggle('open'));  // no popover support (iOS 16): a plain toggle
-$('.rbtn').addEventListener('click',e=>{e.currentTarget.setAttribute('aria-busy','true');fetch(location.href,{cache:'reload'}).catch(()=>{}).finally(()=>location.reload())});
+{const u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(history.state,'',u)}}$('.rbtn').addEventListener('click',e=>{e.currentTarget.setAttribute('aria-busy','true');const u=new URL(location.href);u.searchParams.set('v',Date.now());fetch(location.pathname,{cache:'reload'}).catch(()=>{}).finally(()=>location.replace(u))});
 $$('[data-pick]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.pick;
  if(b.matches('.must a'))return pick(k);  // a day link: switch first, so the browser's own jump lands on a shown day
  if(b.closest('.must'))return vt(()=>pick(k));  // the must-do table stays put
