@@ -116,7 +116,7 @@ function nx(r){const e=$('#nx'),[y,m,d]=new Date().toLocaleDateString('sv-SE',{t
 function count(){const cs=$$('#bk-list input').filter(c=>c.offsetParent),n=cs.filter(c=>c.checked).length,f=s=>s.replace('{n}',n).replace('{m}',cs.length);
  $('#bk-n').innerHTML=langs(...(n?TX.booked:TX.none).map(f));nx(cs.length-n)}
 function today(){const a=$('#today'),[y,m,d]=new Date().toLocaleDateString('sv-SE',{timeZone:'Atlantic/Canary'}).split('-').map(Number),on=y===2026&&m===12&&d>=13&&d<=20;  // island date, whatever the phone's zone
- a.hidden=!on;$$('.mdays a').forEach((x,j)=>on&&j===d-13?x.setAttribute('aria-current','date'):x.removeAttribute('aria-current'));if(on){a.href=`#${R.dataset.sel}-${d-13}`;R.dataset.wd=d%7}else delete R.dataset.wd}  // wd: the Eat column, Mon 0 (14 Dec is a Monday)
+ a.hidden=!on;$$('.mdays a').forEach((x,j)=>on&&j===d-13?x.setAttribute('aria-current','date'):x.removeAttribute('aria-current'));if(on){const day=$(`#${R.dataset.sel}-${d-13}`),t=new Date().toLocaleTimeString('sv-SE',{timeZone:'Atlantic/Canary',hour:'2-digit',minute:'2-digit'}),rs=day?$$('.rows>li',day):[],j=rs.findLastIndex(l=>{const x=l.querySelector(':scope>time');return x&&x.textContent<=t});if(j>=0)rs[j].id||=`${day.id}-r${j}`;a.href=`#${j>=0?rs[j].id:`${R.dataset.sel}-${d-13}`}`;R.dataset.wd=d%7}else delete R.dataset.wd}  // wd: the Eat column, Mon 0 (14 Dec is a Monday)
 function pick(k){if(!INFO[k])k='C';R.dataset.sel=k;put('plan',k);
  $$('.dk [data-pick],.must thead [data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===k));
  $$('.pr').forEach(p=>p.classList.toggle('on',p.dataset.k===k));
