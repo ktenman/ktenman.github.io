@@ -350,7 +350,7 @@ function show(el) {
   const was = $('[aria-current]', dock); $$('a', dock).forEach(x => s && x.hash === '#' + s.id ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')); const tab = $('[aria-current]', dock);
   if (was && tab && was !== tab && !calm.matches) tab.animate([{ transform: `translateX(${was.offsetLeft - tab.offsetLeft}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::before' });
   if (!wide.matches && el.closest('.after')) return;  // phone: the bookings lie over the map
-  stops.forEach(n => { n.classList.toggle('cur', n === el); n.classList.remove('gone') }); map.classList.remove('boom');
+  stops.forEach(n => { n.classList.toggle('cur', n === el); n.classList.toggle('gone', n === el && been.has(n)) }); map.classList.remove('boom');
   map.dataset.d = d.d; map.classList.toggle('one', one); map.classList.toggle('lit', all || el.id === 's-lux');
   stage.classList.toggle('night', d.n === '1'); stage.classList.toggle('start', el === start);
   legs.forEach(p => { const k = p.dataset.k; p.classList.toggle('on', one && l.includes(k)); p.classList.toggle('off', l.some(x => BACK[x] === k)) });
@@ -465,11 +465,11 @@ function next() {
 }
 ticks.forEach(c => { c.checked = load('hel27b-' + c.id) === '1'; c.addEventListener('change', () => { save('hel27b-' + c.id, c.checked ? '1' : '0'); next() }) });
 
-// --- a system set to less motion: everything stands still until the reader asks for it with the button on the first map
+// --- the page plays everywhere, as its owner wished; where the system asks for less motion a button on the first map stops it, and the page remembers
 const play = $('#play'), media = [...$('#css').sheet.cssRules].map(r => r.media).filter(m => m && m.mediaText.includes('reduced-motion')).map(m => [m, m.mediaText]);
 const motion = on => { R.classList.toggle('play', on); media.forEach(([m, was]) => { m.mediaText = !on ? was : was.includes('no-pref') ? 'all' : 'not all' }) };
 play.addEventListener('click', () => { const on = calm.matches; motion(on); save('hel27b-play', on ? '1' : '0'); clear(); map.classList.remove('boom'); names(); if (on) opening(0) });
-motion(load('hel27b-play') === '1'); hide(play, !less.matches);
+motion(load('hel27b-play') !== '0'); hide(play, !less.matches);
 function opening(ms) {  // the first evening: the ship comes into sight, then the tram, the walk to the square, midnight
   map.classList.add('run'); later = setTimeout(() => {
     const far = way(leg('sea')).dots.findLastIndex(([x, y]) => x < cam[0] || y > cam[1] + cam[3]);
