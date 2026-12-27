@@ -20,7 +20,7 @@
 --sea:light-dark(#c5d8e1,#0d161b);--land:light-dark(#f5f6f4,#1c262b);--park:light-dark(#dfe8dc,#1d2d29);--blk:light-dark(#d0d6d7,#2d3a40);--mark:light-dark(#a3aeb1,#4a5b63);--rail:light-dark(#b3bdc0,#3d4b52);--lux:light-dark(#8a6a12,#fff3d6);
 --g0:light-dark(#d98200,#ffd98f);--g1:light-dark(#d6341f,#ff8f7a);--g2:light-dark(#12924f,#9fe8b4);--g3:light-dark(#1b6fd6,#9ccfff);--g4:light-dark(#8a3fd1,#fff);  /* lights and fireworks: at night the colours on the Cathedral in the festival photo, by day the same ones, strong enough for a bright map */
 --sans:"Sofia Sans",system-ui,sans-serif;--head:"Sofia Sans Extra Condensed",Narrow,sans-serif;
---strip:max(36svh,232px);--open:clamp(340px,70svh,660px);--f:.7s;--gut:max(16px,4vw);--w:calc(var(--col,100vw) - 2*var(--gut));--t:56px;--n:30px;
+--strip:max(36svh,232px);--open:clamp(340px,70svh,660px);--f:.7s;--gut:max(16px,4vw);--w:calc(var(--col,100vw) - 2*var(--gut));--t:56px;--n:30px;--h3:clamp(27px,1.4rem + 1.15vw,32px);
 --k0:light-dark(#eef4f6,#23323a);--k1:light-dark(#fbf3df,#38393a);--k2:light-dark(#fbdca6,#4f4231);--k3:light-dark(#f4b797,#5a3b34);--k4:light-dark(#d9adbd,#47334a);--k5:light-dark(#b3c0e2,#2b3959);--k6:light-dark(#a3b7d8,#1a2942);--k7:light-dark(#92aabe,#0d161b);
 --eve:light-dark(#e9f0f3,#0a1013)}  /* k: the sky from noon to night, light or dark like the page; eve: the paper after sunset */
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -41,7 +41,7 @@ b,strong{font-weight:700}
 .i{width:20px;height:20px;flex:none;display:block}
 h1,h2,.pr{font-family:var(--head);font-weight:800}h1,h2{font-weight:900;line-height:.86;letter-spacing:-.01em;text-wrap:balance}
 h1 b{display:block;font-weight:900;font-size:calc(var(--w)/var(--e));line-height:.8;white-space:nowrap}  /* each line is as wide as the column; --e: its width in em */
-h2{font-size:calc(clamp(29px,1.4rem + 1.5vw,40px)*1.5);line-height:.98}
+h2{font-size:calc(clamp(29px,1.4rem + 1.5vw,35px)*1.5);line-height:.98}
 h3{font-size:20px;line-height:1.3;letter-spacing:-.006em;font-weight:700}
 h4{font-size:18px;line-height:1.3;font-weight:700}
 
@@ -138,7 +138,7 @@ h4{font-size:18px;line-height:1.3;font-weight:700}
 .row>time,.tx>h3{cursor:pointer}  /* they play their event on the map */
 .nd{grid-area:a/2;width:30px;height:30px;padding:0;border:0;cursor:pointer;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;position:relative;z-index:1}.nd .i{width:18px;height:18px}
 .tx{grid-area:a/3/span 2}
-.tx>h3{font:900 32px/.96 var(--head);letter-spacing:-.006em;text-wrap:balance;padding-top:1px}.tx>h3 a{text-decoration-thickness:2px;text-underline-offset:4px}
+.tx>h3{font:900 var(--h3)/.96 var(--head);letter-spacing:-.006em;text-wrap:balance;padding-top:1px}.tx>h3 a{text-decoration-thickness:2px;text-underline-offset:4px}
 .tx>p{margin-top:8px;font-size:17px;line-height:1.5;color:var(--ink2);max-width:62ch}
 .tx>.g,.g{font-size:16px;color:var(--mut);font-variant-numeric:tabular-nums}.tx>.g{margin-top:5px}.tx>.g+p{margin-top:3px}
 .go{grid-area:b/1;align-self:start;width:44px;height:44px;margin:2px 0 0 -2px;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:50%;display:grid;place-items:center}
@@ -165,11 +165,11 @@ h4{font-size:18px;line-height:1.3;font-weight:700}
 .nd,.row>time{transition:color .3s,background-color .3s}
 figure img{aspect-ratio:var(--r);object-fit:cover;max-height:min(118vw,56svh)}figure{grid-area:d/1/auto/-1;margin:18px calc(-1*var(--gut)) 0;position:relative;z-index:1}figcaption{padding:7px var(--gut) 0 calc(var(--gut) + var(--t) + var(--n) + 20px);font-size:14px;line-height:1.4;color:var(--mut)}
 /* midnight: the one loud page */
-.top{grid-template-rows:[h] auto [a] auto [b] auto [g] 1fr [c] auto [d] auto [e] auto;padding-top:34px}.top>time{grid-column:1/-1;font-size:calc(var(--w)/1.93);line-height:.8;font-weight:900;letter-spacing:-.02em;margin:0 0 22px -.037em}.top .nd{grid-row:b}.top .tx{grid-row:b/span 2}.top .go{grid-row:g}.top::before,.top::after{grid-row:b/auto}
+.top{grid-template-rows:[h] auto [a] auto [b] auto [g] 1fr [c] auto [d] auto [e] auto;padding-top:34px}.top>time{grid-column:1/-1;font-size:clamp(120px,calc(var(--w)*.38),200px);line-height:.8;font-weight:900;letter-spacing:-.02em;margin:0 0 22px -.037em}.top:has(.hour>b)>time{grid-area:b/1;font-size:27px;font-weight:800;line-height:30px;letter-spacing:0;margin:0}.top .nd{grid-row:b}.top .tx{grid-row:b/span 2}.top .go{grid-row:g}.top::before,.top::after{grid-row:b/auto}
 /* the step of the hour: when to go, large enough to read with cold hands; red for the last twenty minutes */
 .hour{grid-area:h/1/auto/-1;margin:0 calc(-1*var(--gut)) 26px;padding:18px var(--gut) 18px;display:flex;flex-wrap:wrap;gap:14px 16px;align-items:flex-end;align-items:last baseline;--p:light-dark(var(--ink),#2a3a42);--q:light-dark(var(--bg),var(--ink));background:var(--p);color:var(--q);position:relative;z-index:1}
 .hour.hot{--p:var(--red);--q:var(--on-red)}
-.hour>b{font:900 calc(var(--w)*.3)/.74 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-left:-.04em}
+.hour>b{font:900 clamp(68px,calc(var(--w)*.22),104px)/.74 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-left:-.04em}
 .hour strong{flex:1 1 0;min-width:min-content;font:900 clamp(26px,calc(var(--w)*.08),44px)/.96 var(--head)}.hour strong:first-child{flex-basis:100%;font-size:52px}
 .hour strong>span{display:inline-block;white-space:nowrap}.hour strong>:first-child::first-letter{text-transform:uppercase}  /* what to do, and in how long: beside the time if both fit there, else below it */
 .hour p{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:18px;line-height:1.35;font-weight:600}.hour p>span{flex:1 1 auto;text-wrap:balance}
@@ -177,7 +177,7 @@ figure img{aspect-ratio:var(--r);object-fit:cover;max-height:min(118vw,56svh)}fi
 /* after sunset the paper is a shade deeper */
 .eve{--bg:var(--eve);margin:0 calc(-1*var(--gut));padding:0 var(--gut) 44px;background:var(--bg)}
 .set{padding:14px 0 26px;align-items:baseline;color:var(--ink)}.set span{grid-column:3;font-size:17px;color:var(--ink2)}.eve .rows{margin-top:0}
-.alt{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}.alt h3,.eats h3{font:900 28px/1 var(--head)}
+.alt{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}.alt h3,.eats h3{font:900 27px/1 var(--head)}
 .alt li{margin-top:9px;font-size:17px;line-height:1.5;color:var(--ink2);max-width:64ch}
 .eats{margin-top:38px}
 .eats li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}.eats ul{margin-top:12px}
@@ -188,8 +188,8 @@ figure img{aspect-ratio:var(--r);object-fit:cover;max-height:min(118vw,56svh)}fi
 .after{position:relative;z-index:3;background:var(--bg);border-top:1px solid var(--line)}
 .after>*{padding:40px var(--gut) 8px}.after>*,.three{scroll-margin-top:calc(-14px - var(--strip))}.day{scroll-margin-top:-20px}
 /* a bill: what is still to pay stands first, one booking is open, the rest are lines */
-.due{margin-top:22px;font-size:18px;line-height:1.45;color:var(--ink2);max-width:34em}.due b{display:block;font:900 calc(var(--w)*.36)/.76 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);margin:0 0 16px -.04em}
-#book h3{font:900 28px/1 var(--head);margin:40px 0 14px}
+.due{margin-top:22px;font-size:18px;line-height:1.45;color:var(--ink2);max-width:34em}.due b{display:block;font:900 clamp(60px,calc(var(--w)*.19),96px)/.76 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);margin:0 0 16px -.04em}
+#book h3{font:900 27px/1 var(--head);margin:40px 0 14px}
 .todo{margin-top:26px;border-top:2px solid var(--ink)}
 .todo>li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px;border-bottom:1px solid var(--line)}
 .todo input{appearance:none;width:26px;height:26px;margin:16px 0 0;border:2px solid var(--ink);border-radius:7px;cursor:pointer;display:grid;place-content:center;background:var(--bg);position:relative}
@@ -197,7 +197,7 @@ figure img{aspect-ratio:var(--r);object-fit:cover;max-height:min(118vw,56svh)}fi
 .todo input{transition:background-color .15s}.todo input:checked{background:var(--ink)}.todo input:checked::after{content:"";width:12px;height:6px;border:solid var(--bg);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
 .todo summary{display:flex;align-items:baseline;justify-content:space-between;gap:14px;min-height:58px;margin:0;padding:16px 0 14px;font-size:18px;line-height:1.35;font-weight:700}
 .todo .pr{font-size:25px;line-height:1}.pr{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}.pr small{font:400 15px/1 var(--sans);color:var(--mut)}
-.todo [open] summary{font:900 32px/.98 var(--head);padding-bottom:8px;text-wrap:balance}.todo [open] .pr:not(:has(small)){font-size:32px}.todo [open] summary:has(small){flex-wrap:wrap;row-gap:6px}.todo [open] .pr:has(small){flex-basis:100%}
+.todo [open] summary{font:900 var(--h3)/.98 var(--head);padding-bottom:8px;text-wrap:balance}.todo [open] .pr:not(:has(small)){font-size:var(--h3)}.todo [open] summary:has(small){flex-wrap:wrap;row-gap:6px}.todo [open] .pr:has(small){flex-basis:100%}
 .bt{padding-bottom:22px}.bt p{font-size:17px;line-height:1.5;color:var(--ink2);max-width:64ch}.bt p+p,.bt .sail+p{margin-top:8px}
 .todo li:has(>input:checked) summary{color:var(--mut)}
 .bt .bs{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-top:14px!important}
@@ -234,7 +234,7 @@ main{display:grid;grid-template-columns:var(--col) minmax(0,1fr);grid-template-r
 #map{cursor:grab}.fire>g{transform:scale(calc(var(--u)*1.6))}.drag{cursor:grabbing}#map text{font-size:15px}
 #full,.stage::before{display:none}#play{left:auto;right:18px;top:18px;bottom:auto}.fire{--z:1.35}.start :is(.ctl,.osm){transform:none}.ctl{right:18px;bottom:18px}.say{top:18px}
 .dock,#menu{left:calc(var(--col) + (100vw - var(--col))/2)}.dock{bottom:20px}#menu{bottom:84px}
-.row:not(.q) .tx>h3{font-size:36px}.day{padding-top:48px}.eve{padding-bottom:56px}.after>*{padding-top:52px}footer{padding-bottom:48px!important}
+.day{padding-top:48px}.eve{padding-bottom:56px}.after>*{padding-top:52px}footer{padding-bottom:48px!important}
 .row,.eats li{scroll-margin-top:30vh}
 }
 @media(hover:hover){.row:has(>time:hover,>.nd:hover,h3:hover){>time{color:var(--red)}>.nd{background:var(--red);color:var(--on-red)}}a:hover{text-decoration-color:currentColor}.go:hover{color:var(--ink);border-color:currentColor}.btn:hover{background:var(--ink2)}.btn.alt:hover{background:var(--soft)}:is(.dock a:not([aria-current]),.dock button):hover{background:#ffffff1f}.seg button:not([aria-pressed=true]):hover{background:var(--soft)}}
