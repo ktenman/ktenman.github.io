@@ -542,7 +542,7 @@ const B = $$('.lang button'), lang = l => { R.lang = l; B.forEach(b => b.setAttr
 const stay = f => {  // the text gets longer or shorter: the step being read stays where it is, also while the letters of another language are still arriving
   const n = big ? left : cur, y = n.getBoundingClientRect().top; let at; R.style.overflowAnchor = 'none';  // meanwhile the browser does not hold a line of its own choice
   const hold = () => {
-    if (at === undefined || scrollY === at) { scrollBy({ top: n.getBoundingClientRect().top - y, behavior: 'instant' }); at = scrollY; if (document.fonts.status === 'loading') return requestAnimationFrame(hold) }
+    if (at === undefined || scrollY === at) { scrollBy({ top: n.getBoundingClientRect().top - y, behavior: 'instant' }); at = scrollY; if (held) { held = 1; settle(200) } if (document.fonts.status === 'loading') return requestAnimationFrame(hold) }  // held: this scrolling is not the reader's
     R.style.overflowAnchor = '';
   };
   f(); hold();
