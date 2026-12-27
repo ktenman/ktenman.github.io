@@ -442,7 +442,8 @@ function show(el) {
 
 // a thin line below the pinned map (phone) or in the upper third (desktop) picks the block; a link shows its step at once, until the reader scrolls on
 const eye = new Map(), lies = () => cur.getBoundingClientRect().top; let io, wait, held = 0, quiet, rest;  // held: 1 = a jump is still scrolling, 2 = it has arrived, and its step rests at this height on the screen
-const pick = () => { const el = !big && !held && (stops.filter(n => eye.get(n)).pop() || cur === start && stops.findLast(n => n.getBoundingClientRect().top < innerHeight * .36)); if (el) { clearTimeout(wait); wait = setTimeout(() => show(el), 110) } };
+const pick = () => { const el = !big && !held && (stops.filter(n => eye.get(n)).pop() || stops.findLast(n => n.getBoundingClientRect().top < innerHeight * (wide.matches ? .36 : .52)));  // between two steps: the one above
+  if (el) { clearTimeout(wait); wait = setTimeout(() => show(el), 110) } };
 const settle = ms => { clearTimeout(quiet); quiet = setTimeout(() => {  // a step that has left the screen is no longer held
   const r = cur.getBoundingClientRect(); held = r.top < innerHeight && r.bottom > (wide.matches ? 0 : stage.getBoundingClientRect().bottom) ? 2 : 0; rest = lies(); pick();
 }, ms) };
