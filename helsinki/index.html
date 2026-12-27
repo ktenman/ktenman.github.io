@@ -387,9 +387,10 @@ function names() {  // the step's own names first, then the day's, then district
     said.add(name); taken.push([s[0], s[1], s[0] + w, s[1] + 17]); t.setAttribute('x', s[0] - X); t.setAttribute('y', s[1] - Y + 13);
   };
   const pin = (p, over) => {
-    const [x, y] = spot.get(p), must = on.includes(p), g = p.classList.contains('stop') ? 11 : 19, k = g * .7, o = must && on.find(q => q !== p);
-    const side = (o ? spot.get(o)[0] < x : x < W * .55) ? 1 : -1;  // away from the step's other place, else towards the middle
-    put(p, [x, y], w => [side, -side].flatMap(d => [[d > 0 ? x + g : x - g - w, y - 9]]).concat([[x - w / 2, y + g - 1], [x - w / 2, y - g - 16]], [side, -side].flatMap(d => [y - k - 15, y + k - 2].map(v => [d > 0 ? x + k : x - k - w, v]))), must, over);
+    const [x, y] = spot.get(p), must = on.includes(p), g = p.classList.contains('stop') ? 11 : 19, k = g * .7, far = q => Math.hypot(spot.get(q)[0] - x, spot.get(q)[1] - y);
+    const o = must && on.filter(q => q !== p).sort((a, b) => far(a) - far(b))[0], v = o && far(o) < 40 ? Math.sign(spot.get(o)[1] - y) : 0, away = (a, b) => v * (a[1] - b[1]);  // the step's nearest other place; v: it stands close by, below (1) or above (-1)
+    const side = (o ? spot.get(o)[0] < x : x < W * .55) ? 1 : -1;  // away from it, else towards the middle
+    put(p, [x, y], w => [[side, -side].map(d => [d > 0 ? x + g : x - g - w, y - 9]), [[x - w / 2, y + g - 1], [x - w / 2, y - g - 16]].sort(away), [side, -side].flatMap(d => [y - k - 15, y + k - 2].map(t => [d > 0 ? x + k : x - k - w, t])).sort(away)].flat(), must, over);
   };
   all.forEach(p => pin(p)); all.filter(p => !rank(p) && !is(p, 'stop') && $('text', p).style.opacity === '0').forEach(p => pin(p, true));  // a place of the plan still without a name may cross a line and move a suggestion aside
   all.forEach(p => { const [x, y] = spot.get(p); if ($('text', p).style.opacity === '0' && (rank(p) || is(p, 'stop')) && !on.includes(p) && x > -14 && x < W + 14 && y > -14 && y < H + 14) p.classList.add('shy') });  // nothing stands without its name: closer in there is room for it
@@ -459,6 +460,7 @@ $('.text').addEventListener('click', e => {  // the time, the icon or the headin
   const r = e.target.closest('.row'); if (!r || !e.target.closest('.row>time,.nd,h3') || e.target.closest('a')) return;
   been.delete(r); if (cur === r) cur = 0; jump('#' + r.id);
 });
+$$('.todo summary').forEach(s => s.addEventListener('click', () => { if (wide.matches && !s.parentNode.open) jump('#' + $('[id]', s).id) }));  // beside the text the map shows the booking being opened
 let used = 0; for (const n of ['pointerdown', 'keydown', 'wheel']) addEventListener(n, () => { used = Date.now() }, { passive: true });  // when the reader last did something, by the real clock: performance.now() stands still while a phone sleeps in the pocket
 addEventListener('scroll', () => { used = Date.now(); if (held === 2) { if (Math.abs(lies() - rest) > 40) { held = 0; pick() } } else if (held) settle(200) }, { passive: true });
 addEventListener('hashchange', () => { large(false); jump(location.hash) });
