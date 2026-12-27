@@ -364,12 +364,14 @@ let aimed;  // where the camera is going
 function sides(to = aimed) {  // names stay on the screen and clear of the round buttons: which way each may go from its pin
   aimed = to; const k = 512 * 2 ** to.zoom, at = p => maplibregl.MercatorCoordinate.fromLngLat(p), c = at(to.center), where = (gap, list) => ['literal', list.split(' ').flatMap(n => [n, AWAY[n].map(v => v * gap)])];
   for (const [id, size, gap] of [['pins', 14.5, 1.25], ['pins-on', 16, 1.3]]) {
-    ink.font = `700 ${size}px "Sofia Sans"`; const west = ['<'], east = ['>'], up = ['^'], back = ['`'];  // names that must go to the left, to the right, above their pin, and above it to the left
-    for (const n of shown[id] || []) {
-      const p = at(AT[n].p), x = (p.x - c.x) * k + W / 2, y = (p.y - c.y) * k + H / 2, t = AT[n].n[R.lang], w = Math.min(ink.measureText(t).width, Math.max(8 * size, ...t.split(' ').map(t => ink.measureText(t).width))) + gap * size;
-      const right = x + w > W - (y > H - (wide.matches ? 145 : 125) && x < W - 60 ? 66 : 5); const low = !wide.matches && y > H - 48; if (right) (low && x - w < 125 ? back : west).push(n); else if (low && x < 135) up.push(n); else if (x - w < 5) east.push(n);
+    ink.font = `700 ${size}px "Sofia Sans"`; const ways = {}, spot = Object.fromEntries((shown[id] || []).map(n => { const p = at(AT[n].p); return [n, [(p.x - c.x) * k + W / 2, (p.y - c.y) * k + H / 2]] }));  // anchors -> the names that use them
+    for (const n in spot) {
+      const [x, y] = spot[n], t = AT[n].n[R.lang], w = Math.min(ink.measureText(t).width, Math.max(8 * size, ...t.split(' ').map(t => ink.measureText(t).width))) + gap * size;
+      const right = x + w > W - (y > H - (wide.matches ? 145 : 125) && x < W - 60 ? 66 : 5); const low = !wide.matches && y > H - 48; const by = id === 'pins-on' && Object.keys(spot).find(m => m !== n && Math.abs(spot[m][1] - y) < 30 && Math.abs(spot[m][0] - x) < w + 13);  // two highlighted places side by side: the higher name goes above, the lower one below
+      const way = by ? (spot[by][1] > y || spot[by][1] === y && by > n ? 'bottom-' : 'top-') + (right ? 'right' : 'left') : right ? low && x - w < 125 ? 'bottom-right bottom' : 'right bottom-right top-right' : low && x < 135 ? 'bottom-left bottom bottom-right' : x - w < 5 ? 'left bottom-left top-left' : 'left right top bottom bottom-left top-left';
+      (ways[way] ||= []).push(n);
     }
-    map.setLayoutProperty(id, 'text-variable-anchor-offset', ['match', ['get', 'k'], west, where(gap, 'right bottom-right top-right'), east, where(gap, 'left bottom-left top-left'), up, where(gap, 'bottom-left bottom bottom-right'), back, where(gap, 'bottom-right bottom'), where(gap, 'left right top bottom bottom-left top-left')]);
+    map.setLayoutProperty(id, 'text-variable-anchor-offset', Object.keys(ways).length ? ['match', ['get', 'k'], ...Object.entries(ways).flatMap(([way, n]) => [n, where(gap, way)]), where(gap, 'left')] : where(gap, 'left'));
   }
 }
 const KIND = ['car', 'walk', 'boat', 'hike'], keys = el => el.dataset.l.split(/[| ]/).filter(Boolean), at = el => el.dataset.at.split(' ').filter(Boolean), step = el => /^(walk)?$/.test(el.dataset.b);  // step: an event of the plan or a walk, not a whole day
