@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="São Miguel trip plan" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Salto do Cabrito waterfall</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/1-0/</license></copyright></metadata>
+<trk><name>Salto do Cabrito waterfall</name><trkseg>
+<trkpt lat="37.79567" lon="-25.498"><ele>228</ele></trkpt>
+<trkpt lat="37.79591" lon="-25.49838"><ele>226</ele></trkpt>
+<trkpt lat="37.79635" lon="-25.49899"><ele>222</ele></trkpt>
+<trkpt lat="37.79631" lon="-25.49858"><ele>222</ele></trkpt>
+<trkpt lat="37.79623" lon="-25.49836"><ele>223</ele></trkpt>
+<trkpt lat="37.79611" lon="-25.49811"><ele>224</ele></trkpt>
+<trkpt lat="37.7955" lon="-25.49715"><ele>222</ele></trkpt>
+<trkpt lat="37.79549" lon="-25.49708"><ele>222</ele></trkpt>
+<trkpt lat="37.79554" lon="-25.49704"><ele>222</ele></trkpt>
+<trkpt lat="37.79561" lon="-25.49706"><ele>221</ele></trkpt>
+<trkpt lat="37.79571" lon="-25.49719"><ele>219</ele></trkpt>
+<trkpt lat="37.79592" lon="-25.49729"><ele>216</ele></trkpt>
+<trkpt lat="37.79643" lon="-25.49731"><ele>210</ele></trkpt>
+<trkpt lat="37.79649" lon="-25.49728"><ele>209</ele></trkpt>
+<trkpt lat="37.7965" lon="-25.49721"><ele>208</ele></trkpt>
+<trkpt lat="37.79631" lon="-25.49709"><ele>206</ele></trkpt>
+<trkpt lat="37.79597" lon="-25.49666"><ele>205</ele></trkpt>
+<trkpt lat="37.7957" lon="-25.49623"><ele>203</ele></trkpt>
+<trkpt lat="37.79565" lon="-25.4958"><ele>202</ele></trkpt>
+<trkpt lat="37.79572" lon="-25.49553"><ele>203</ele></trkpt>
+<trkpt lat="37.79593" lon="-25.49498"><ele>208</ele></trkpt>
+<trkpt lat="37.79581" lon="-25.4949"><ele>211</ele></trkpt>
+<trkpt lat="37.79592" lon="-25.49463"><ele>216</ele></trkpt>
+<trkpt lat="37.7959" lon="-25.49453"><ele>217</ele></trkpt>
+<trkpt lat="37.79593" lon="-25.49442"><ele>218</ele></trkpt>
+<trkpt lat="37.79606" lon="-25.49424"><ele>218</ele></trkpt>
+<trkpt lat="37.79593" lon="-25.49442"><ele>218</ele></trkpt>
+<trkpt lat="37.7959" lon="-25.49453"><ele>217</ele></trkpt>
+<trkpt lat="37.79592" lon="-25.49463"><ele>216</ele></trkpt>
+<trkpt lat="37.79581" lon="-25.4949"><ele>211</ele></trkpt>
+<trkpt lat="37.79593" lon="-25.49498"><ele>208</ele></trkpt>
+<trkpt lat="37.79572" lon="-25.49553"><ele>203</ele></trkpt>
+<trkpt lat="37.79565" lon="-25.4958"><ele>202</ele></trkpt>
+<trkpt lat="37.7957" lon="-25.49623"><ele>203</ele></trkpt>
+<trkpt lat="37.79597" lon="-25.49666"><ele>205</ele></trkpt>
+<trkpt lat="37.79631" lon="-25.49709"><ele>207</ele></trkpt>
+<trkpt lat="37.7965" lon="-25.49721"><ele>208</ele></trkpt>
+<trkpt lat="37.79649" lon="-25.49728"><ele>209</ele></trkpt>
+<trkpt lat="37.79643" lon="-25.49731"><ele>210</ele></trkpt>
+<trkpt lat="37.79592" lon="-25.49729"><ele>216</ele></trkpt>
+<trkpt lat="37.79571" lon="-25.49719"><ele>219</ele></trkpt>
+<trkpt lat="37.79561" lon="-25.49706"><ele>221</ele></trkpt>
+<trkpt lat="37.79554" lon="-25.49704"><ele>222</ele></trkpt>
+<trkpt lat="37.79549" lon="-25.49708"><ele>222</ele></trkpt>
+<trkpt lat="37.7955" lon="-25.49715"><ele>222</ele></trkpt>
+<trkpt lat="37.79611" lon="-25.49811"><ele>224</ele></trkpt>
+<trkpt lat="37.79623" lon="-25.49836"><ele>223</ele></trkpt>
+<trkpt lat="37.79631" lon="-25.49858"><ele>222</ele></trkpt>
+<trkpt lat="37.79635" lon="-25.49899"><ele>222</ele></trkpt>
+<trkpt lat="37.79591" lon="-25.49838"><ele>226</ele></trkpt>
+<trkpt lat="37.79567" lon="-25.498"><ele>228</ele></trkpt>
+</trkseg></trk>
+</gpx>

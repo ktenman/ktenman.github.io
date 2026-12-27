@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="São Miguel trip plan" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Salto da Farinha waterfall</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/1-0/</license></copyright></metadata>
+<trk><name>Salto da Farinha waterfall</name><trkseg>
+<trkpt lat="37.85465" lon="-25.29668"><ele>0</ele></trkpt>
+<trkpt lat="37.85461" lon="-25.2967"><ele>0</ele></trkpt>
+<trkpt lat="37.85445" lon="-25.2964"><ele>1</ele></trkpt>
+<trkpt lat="37.85434" lon="-25.29633"><ele>2</ele></trkpt>
+<trkpt lat="37.85426" lon="-25.29631"><ele>3</ele></trkpt>
+<trkpt lat="37.85419" lon="-25.29632"><ele>5</ele></trkpt>
+<trkpt lat="37.85416" lon="-25.29635"><ele>6</ele></trkpt>
+<trkpt lat="37.85375" lon="-25.29626"><ele>21</ele></trkpt>
+<trkpt lat="37.85361" lon="-25.29618"><ele>26</ele></trkpt>
+<trkpt lat="37.85336" lon="-25.29597"><ele>36</ele></trkpt>
+<trkpt lat="37.85343" lon="-25.29575"><ele>41</ele></trkpt>
+<trkpt lat="37.85338" lon="-25.29564"><ele>43</ele></trkpt>
+<trkpt lat="37.85338" lon="-25.29545"><ele>45</ele></trkpt>
+<trkpt lat="37.85319" lon="-25.29533"><ele>46</ele></trkpt>
+<trkpt lat="37.85308" lon="-25.29531"><ele>48</ele></trkpt>
+<trkpt lat="37.853" lon="-25.29519"><ele>50</ele></trkpt>
+<trkpt lat="37.85275" lon="-25.29506"><ele>57</ele></trkpt>
+<trkpt lat="37.85264" lon="-25.29507"><ele>60</ele></trkpt>
+<trkpt lat="37.85238" lon="-25.29498"><ele>69</ele></trkpt>
+<trkpt lat="37.8523" lon="-25.29486"><ele>73</ele></trkpt>
+<trkpt lat="37.85213" lon="-25.29477"><ele>79</ele></trkpt>
+<trkpt lat="37.85198" lon="-25.29472"><ele>84</ele></trkpt>
+<trkpt lat="37.85174" lon="-25.29472"><ele>88</ele></trkpt>
+<trkpt lat="37.85159" lon="-25.29456"><ele>89</ele></trkpt>
+<trkpt lat="37.85174" lon="-25.29472"><ele>88</ele></trkpt>
+<trkpt lat="37.85198" lon="-25.29472"><ele>84</ele></trkpt>
+<trkpt lat="37.85213" lon="-25.29477"><ele>79</ele></trkpt>
+<trkpt lat="37.8523" lon="-25.29486"><ele>73</ele></trkpt>
+<trkpt lat="37.85238" lon="-25.29498"><ele>69</ele></trkpt>
+<trkpt lat="37.85264" lon="-25.29507"><ele>60</ele></trkpt>
+<trkpt lat="37.85275" lon="-25.29506"><ele>57</ele></trkpt>
+<trkpt lat="37.853" lon="-25.29519"><ele>50</ele></trkpt>
+<trkpt lat="37.85308" lon="-25.29531"><ele>48</ele></trkpt>
+<trkpt lat="37.85319" lon="-25.29533"><ele>46</ele></trkpt>
+<trkpt lat="37.85338" lon="-25.29545"><ele>45</ele></trkpt>
+<trkpt lat="37.85338" lon="-25.29564"><ele>43</ele></trkpt>
+<trkpt lat="37.85343" lon="-25.29575"><ele>41</ele></trkpt>
+<trkpt lat="37.85336" lon="-25.29597"><ele>36</ele></trkpt>
+<trkpt lat="37.85361" lon="-25.29618"><ele>26</ele></trkpt>
+<trkpt lat="37.85375" lon="-25.29626"><ele>21</ele></trkpt>
+<trkpt lat="37.85416" lon="-25.29635"><ele>6</ele></trkpt>
+<trkpt lat="37.85419" lon="-25.29632"><ele>5</ele></trkpt>
+<trkpt lat="37.85426" lon="-25.29631"><ele>3</ele></trkpt>
+<trkpt lat="37.85434" lon="-25.29633"><ele>2</ele></trkpt>
+<trkpt lat="37.85445" lon="-25.2964"><ele>1</ele></trkpt>
+<trkpt lat="37.85461" lon="-25.2967"><ele>0</ele></trkpt>
+<trkpt lat="37.85465" lon="-25.29668"><ele>0</ele></trkpt>
+</trkseg></trk>
+</gpx>

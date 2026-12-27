@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="São Miguel trip plan" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Poço Azul, the blue pool</name><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/1-0/</license></copyright></metadata>
+<trk><name>Poço Azul, the blue pool</name><trkseg>
+<trkpt lat="37.84968" lon="-25.28569"><ele>172</ele></trkpt>
+<trkpt lat="37.84984" lon="-25.28591"><ele>171</ele></trkpt>
+<trkpt lat="37.84976" lon="-25.28616"><ele>170</ele></trkpt>
+<trkpt lat="37.8501" lon="-25.28655"><ele>167</ele></trkpt>
+<trkpt lat="37.84995" lon="-25.28681"><ele>166</ele></trkpt>
+<trkpt lat="37.84982" lon="-25.28687"><ele>166</ele></trkpt>
+<trkpt lat="37.84972" lon="-25.28696"><ele>166</ele></trkpt>
+<trkpt lat="37.84961" lon="-25.28734"><ele>165</ele></trkpt>
+<trkpt lat="37.84951" lon="-25.28753"><ele>165</ele></trkpt>
+<trkpt lat="37.8495" lon="-25.28781"><ele>165</ele></trkpt>
+<trkpt lat="37.84947" lon="-25.28791"><ele>165</ele></trkpt>
+<trkpt lat="37.8493" lon="-25.28813"><ele>165</ele></trkpt>
+<trkpt lat="37.84928" lon="-25.28821"><ele>165</ele></trkpt>
+<trkpt lat="37.84943" lon="-25.28847"><ele>165</ele></trkpt>
+<trkpt lat="37.84952" lon="-25.2889"><ele>163</ele></trkpt>
+<trkpt lat="37.84947" lon="-25.28908"><ele>161</ele></trkpt>
+<trkpt lat="37.84952" lon="-25.28921"><ele>160</ele></trkpt>
+<trkpt lat="37.84966" lon="-25.28921"><ele>158</ele></trkpt>
+<trkpt lat="37.84971" lon="-25.28941"><ele>157</ele></trkpt>
+<trkpt lat="37.84978" lon="-25.28951"><ele>156</ele></trkpt>
+<trkpt lat="37.84984" lon="-25.28951"><ele>156</ele></trkpt>
+<trkpt lat="37.84997" lon="-25.28945"><ele>155</ele></trkpt>
+<trkpt lat="37.85" lon="-25.28949"><ele>155</ele></trkpt>
+<trkpt lat="37.84998" lon="-25.28956"><ele>154</ele></trkpt>
+<trkpt lat="37.84986" lon="-25.28973"><ele>154</ele></trkpt>
+<trkpt lat="37.84986" lon="-25.2898"><ele>154</ele></trkpt>
+<trkpt lat="37.84993" lon="-25.28994"><ele>153</ele></trkpt>
+<trkpt lat="37.85003" lon="-25.28997"><ele>153</ele></trkpt>
+<trkpt lat="37.84993" lon="-25.28994"><ele>153</ele></trkpt>
+<trkpt lat="37.84986" lon="-25.2898"><ele>154</ele></trkpt>
+<trkpt lat="37.84986" lon="-25.28973"><ele>154</ele></trkpt>
+<trkpt lat="37.84998" lon="-25.28956"><ele>154</ele></trkpt>
+<trkpt lat="37.85" lon="-25.28949"><ele>155</ele></trkpt>
+<trkpt lat="37.84997" lon="-25.28945"><ele>155</ele></trkpt>
+<trkpt lat="37.84984" lon="-25.28951"><ele>156</ele></trkpt>
+<trkpt lat="37.84978" lon="-25.28951"><ele>156</ele></trkpt>
+<trkpt lat="37.84971" lon="-25.28941"><ele>157</ele></trkpt>
+<trkpt lat="37.84966" lon="-25.28921"><ele>158</ele></trkpt>
+<trkpt lat="37.84952" lon="-25.28921"><ele>160</ele></trkpt>
+<trkpt lat="37.84947" lon="-25.28908"><ele>161</ele></trkpt>
+<trkpt lat="37.84952" lon="-25.2889"><ele>163</ele></trkpt>
+<trkpt lat="37.84943" lon="-25.28847"><ele>165</ele></trkpt>
+<trkpt lat="37.84928" lon="-25.28821"><ele>165</ele></trkpt>
+<trkpt lat="37.8493" lon="-25.28813"><ele>165</ele></trkpt>
+<trkpt lat="37.84947" lon="-25.28791"><ele>165</ele></trkpt>
+<trkpt lat="37.8495" lon="-25.28781"><ele>165</ele></trkpt>
+<trkpt lat="37.84951" lon="-25.28753"><ele>165</ele></trkpt>
+<trkpt lat="37.84961" lon="-25.28734"><ele>165</ele></trkpt>
+<trkpt lat="37.84972" lon="-25.28696"><ele>166</ele></trkpt>
+<trkpt lat="37.84982" lon="-25.28687"><ele>166</ele></trkpt>
+<trkpt lat="37.84995" lon="-25.28681"><ele>166</ele></trkpt>
+<trkpt lat="37.8501" lon="-25.28655"><ele>167</ele></trkpt>
+<trkpt lat="37.84976" lon="-25.28616"><ele>169</ele></trkpt>
+<trkpt lat="37.84984" lon="-25.28591"><ele>171</ele></trkpt>
+<trkpt lat="37.84968" lon="-25.28569"><ele>171</ele></trkpt>
+</trkseg></trk>
+</gpx>
