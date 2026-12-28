@@ -1,7 +1,8 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
 <title>ktenman</title>
 <meta name="description" content="Trip plans for La Palma, Helsinki and the Azores, and a test of buying the dip.">
 <meta property="og:type" content="website">
@@ -13,13 +14,94 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="helsinki/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Sofia+Sans:wght@400..700&display=swap">
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; max-width: 640px; margin: 0 auto; padding: 2rem 1rem; }
-  li { margin: 0.25rem 0; }
+:root{color-scheme:light dark;--ink:light-dark(#11191b,#eef3f2);--ink2:light-dark(#35454a,#c2cdcd);--red:light-dark(#bf3f0b,#ff8a4c);--gut:clamp(18px,2.4vw,36px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:18px/1.45 "Sofia Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2,p,ul{margin:0;padding:0}ul{list-style:none}img,svg{display:block}
+a{color:inherit;text-decoration:none}:focus-visible{outline:4px solid var(--red);outline-offset:-4px}::selection{background:var(--red);color:light-dark(#fff,#1c0d04)}
+h2{font:900 46px/.88 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.go{font-weight:700}.go span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.chart{overflow:visible}.chart path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}.line{stroke:var(--ink);stroke-width:2.5px}.dots{stroke:var(--red);stroke-width:7px}
+footer{padding:6px var(--gut) 14px;font-size:15px;color:var(--ink2);background:light-dark(#faf9f5,#1f1e1d)}summary{cursor:pointer;min-height:44px;padding:10px 0;width:max-content}footer a{text-decoration:underline;text-underline-offset:3px}footer p{margin:4px 0}
+/* a phone, upright or sideways: a photograph on the whole screen for every trip */
+@media (max-width:699px),(max-height:500px){
+:root{color-scheme:dark;--ink:#fff;--ink2:#e3e9ea;--red:#ff8a4c}
+html{scroll-snap-type:y proximity}body{background:#0d1316}
+.trips li,.market{scroll-snap-align:start}
+.trips li{position:sticky;top:0;height:100svh;min-height:460px;overflow:hidden;background:#0d1316}
+.trips a{display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:0 var(--gut) 104px;position:relative;isolation:isolate}
+.trips picture{position:absolute;inset:0;z-index:-2}.trips img{width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
+.trips a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0a101300 22%,#0a1013a6 52%,#0a1013d9)}
+.trips h2{font-size:min((100vw - 2*var(--gut))/var(--e),17vh,168px)}.trips p{margin-top:14px;color:var(--ink2);font-size:20px;line-height:1.4}
+.trips .go{margin-top:18px;color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:18px}.go span{order:-1;text-decoration:none;background:#fff;color:#11191b;border-radius:99px;padding:12px 20px;line-height:1.2;transition:background-color .2s}
+@media(orientation:portrait){.azores,.lapalma{--base:#07161d}.lapalma{--base:#1a1310}.trips :is(.azores,.lapalma){background:var(--base)}:is(.azores,.lapalma) picture{bottom:36%}:is(.azores,.lapalma) img{object-position:50% 50%;mask-image:linear-gradient(#000 72%,#0000)}:is(.azores,.lapalma) a::after{display:none}}
+.market{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-height:86svh;padding:70px 0 40px;background:#0d1316;overflow:hidden}.market>div{padding:0 var(--gut)}
+.market h2{font-size:clamp(46px,6.4vw,96px);line-height:1;max-width:12em}.market p{margin-top:14px;max-width:52ch;color:var(--ink2);font-size:20px}.market .go{margin-top:20px;font-size:18px}.go span{display:inline-block}.chart{width:100%;height:clamp(150px,30svh,300px);margin-top:44px}.line{stroke-width:2px}.dots{stroke-width:4.5px}
+footer{position:relative;z-index:2;background:#0d1316;padding-bottom:104px;scroll-snap-align:end}
+.dock{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:99px;background:#0a1115;box-shadow:0 0 0 1px #ffffff2e,0 8px 20px -8px #000a;max-width:calc(100vw - 16px)}
+.dock a{display:grid;place-items:center;min-height:46px;padding:0 16px;border-radius:99px;font-weight:700;font-size:17px;white-space:nowrap}.dock [aria-current]{background:#fff;color:#0a1115}
+@media(max-width:379px){.dock a{padding:0 10px;font-size:15px}.trips h2{font-size:68px}}
+@media(max-height:500px){.dock{left:auto;right:10px;transform:none}.trips li{min-height:320px}.trips h2{font-size:64px}.trips p{margin-top:6px}.trips .go{margin-top:8px}.trips a{padding-bottom:18px}}
+@media(max-height:500px) and (max-width:760px){.trips a{padding-bottom:72px}.trips h2{font-size:52px}.trips a::after{background:linear-gradient(#0a101359,#0a1013b3 40%,#0a1013d9)}}
+@media(hover:hover){.trips a:hover .go span{background:var(--red)}.market:hover h2{color:var(--red)}.dock a:not([aria-current]):hover{background:#ffffff1f}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}@supports(animation-timeline:view()){.trips img{animation:near linear both;animation-timeline:view();animation-range:entry}@keyframes near{from{transform:scale(1.16)}}}}
+}
+/* everything larger: posters */
+@media not all and (max-width:699px){@media not all and (max-height:500px){
+/* the trips: each on its own page's sea, with its own page's picture; the next one comes first and is the widest */
+.trips li{container-type:inline-size;overflow:hidden;background:var(--sea);height:clamp(430px,68svh,620px)}
+.trips a{display:flex;flex-direction:column;height:100%;padding:26px var(--gut) 0}
+.trips h2{font-size:min((100cqi - 2*var(--gut))/var(--e),128px)}
+.dock{display:none}.go b::after{content:" · "}
+.trips p{margin-top:12px;color:var(--ink2)}.trips .go{margin-top:8px;color:var(--ink)}
+.trips picture{display:contents}.trips img{flex:1 1 0;min-height:0;margin:20px calc(-1*var(--gut)) 0;width:calc(100% + 2*var(--gut));transition:transform .6s cubic-bezier(.16,1,.3,1);transform-origin:50% 100%}
+.helsinki{--sea:light-dark(#c5d8e1,#0d161b)}.helsinki img{object-fit:contain;object-position:50% 100%}
+.azores{--sea:light-dark(#bcd7e3,#0b1a22)}.azores img{object-fit:cover;object-position:52% 0}
+.lapalma{--sea:light-dark(#d5e3ea,#142c39)}.lapalma img{object-fit:contain;padding-bottom:20px}
+.market{display:block;overflow:hidden;background:light-dark(#faf9f5,#1f1e1d);padding:30px 0 26px}
+.market h2{line-height:1}.market>div{padding:0 var(--gut)}.market p{margin-top:8px;max-width:62ch;color:var(--ink2)}.market .go{color:var(--ink)}.chart{width:100%;height:150px;margin-top:18px}
+.trips{display:grid;grid-template-columns:1fr 1fr}.trips li:first-child{grid-column:1/-1}.trips li:not(:first-child) h2{--e:3.9!important}
+@media(max-width:999px){.helsinki:first-child{height:480px}.helsinki:first-child a{position:relative}.helsinki:first-child h2{font-size:min(14.5vw,118px);max-width:4em}.helsinki:first-child img{position:absolute;right:0;bottom:0;margin:0;width:46%;height:88%}}
+@media(prefers-color-scheme:dark){.azores img{filter:brightness(.72);mask-image:linear-gradient(#0000,#000 24%)}}
+@media(min-width:1000px){.trips{grid-template-columns:1.55fr 1fr 1fr;height:max(560px,100svh - 307px)}.trips li{height:auto}.trips li:first-child{grid-column:auto}
+.market{display:grid;grid-template-columns:minmax(340px,31%) 1fr;align-items:center;min-height:235px}.chart{margin:0}}
+@media(hover:hover){.trips a:hover img{transform:scale(1.035)}:is(.market,.trips a):hover h2{color:var(--red)}:is(.market,.trips a):hover .go span{text-decoration-thickness:3px}}
+@media(prefers-reduced-motion:reduce){.trips img{transition:none}}
+}}
 </style>
-<ul>
-  <li><a href="lapalma/">La Palma trip plan</a></li>
-  <li><a href="helsinki/">Helsinki New Year trip plan</a></li>
-  <li><a href="azores/">Azores trip plan</a></li>
-  <li><a href="market/">Buying the dip vs investing every month</a></li>
+</head>
+<body>
+<h1>Trip plans and an experiment</h1>
+<main>
+<ul class="trips">
+<li class="helsinki" id="helsinki" data-from="2026-12-31" data-to="2027-01-02"><a href="helsinki/"><h2 style="--e:3.45">New Year in&nbsp;Helsinki</h2><p>31 December to 2 January 2027<br>Three days on foot and by tram</p><p class="go"><span>Open the plan</span></p><picture><source media="(max-width:699px)" srcset="img/gate-s.webp"><source media="(max-height:500px)" srcset="img/gate.webp"><img src="img/dome.webp" width="1200" height="879" alt="" style="--pos:50% 42%"></picture></a></li>
+<li class="azores" id="azores" data-from="2027-06-27" data-to="2027-07-07"><a href="azores/"><h2 style="--e:3.9">São&nbsp;Miguel</h2><p>27 June to 7 July 2027<br>Eleven days in the Azores</p><p class="go"><span>Open the plan</span></p><picture><source media="(max-width:699px)" srcset="img/islet-s.webp"><source media="(max-height:500px)" srcset="img/islet.webp"><img src="img/ridge.webp" width="2000" height="768" alt="" style="--pos:50% 60%"></picture></a></li>
+<li class="lapalma" id="lapalma" data-from="2026-12-13" data-to="2026-12-20"><a href="lapalma/"><h2 style="--e:3.3">La&nbsp;Palma</h2><p>13 to 20 December 2026<br>A week on a volcanic island</p><p class="go"><span>Open the plan</span></p><picture><source media="(max-width:699px)" srcset="img/roque-s.webp"><source media="(max-height:500px)" srcset="img/roque.webp"><img src="img/relief.webp" width="1068" height="1668" alt="" style="--pos:30% 80%"></picture></a></li>
 </ul>
+<a class="market" id="market" href="market/"><div><h2>Buying the dip vs investing every month</h2><p>€500 every 4 weeks for 10 years, in a simulated market. The dots show when the dip buyer buys.</p><p class="go"><span>Open the experiment</span></p></div><svg class="chart" viewBox="0 0 520 100" preserveAspectRatio="none" aria-hidden="true"><path class="line" d="M0 62.0L2 54.9L4 57.0L6 54.7L8 59.5L10 59.3L12 52.9L14 53.8L16 50.4L18 45.2L20 46.6L22 41.8L24 41.8L26 45.3L28 41.6L30 40.8L32 36.5L34 40.1L36 37.1L38 34.5L40 33.9L42 33.7L44 34.5L46 36.2L48 25.3L50 24.5L52 15.4L54 12.1L56 8.1L58 11.1L60 7.3L62 8.5L64 12.4L66 22.9L68 27.1L70 13.2L72 6.3L74 12.6L76 16.3L78 20.5L80 20.6L82 19.3L84 16.8L85 20.6L86 18.3L88 16.7L89 21.8L90 17.4L92 15.4L94 17.9L96 18.3L98 17.2L99 20.3L100 17.3L102 18.9L104 16.1L106 15.2L108 18.0L109 20.0L110 20.3L112 23.4L114 24.3L116 25.1L118 26.9L120 28.9L122 30.3L124 26.6L126 19.6L128 19.8L130 28.0L132 32.6L134 38.3L136 48.1L138 48.7L140 47.8L142 48.9L144 38.6L146 35.2L148 37.0L150 34.1L152 23.8L154 26.0L156 38.1L158 42.9L160 38.8L162 38.5L164 37.6L166 39.4L168 44.3L170 50.2L172 51.2L174 52.4L176 58.9L178 53.2L180 56.1L182 57.1L184 58.7L186 58.1L188 58.4L190 65.6L192 63.7L194 67.7L196 75.0L198 76.2L200 75.6L202 77.9L204 77.3L206 78.5L208 77.4L210 79.0L212 81.5L214 76.1L216 73.7L218 68.1L220 67.0L222 68.8L224 71.5L226 75.3L228 76.7L230 78.2L232 77.2L234 78.7L236 79.4L238 84.1L240 87.4L242 87.3L244 85.0L246 85.8L248 84.6L250 88.1L252 89.3L254 91.6L256 96.0L258 95.3L260 94.2L262 91.5L264 92.9L266 91.6L268 91.8L270 90.0L272 89.7L274 88.7L276 88.2L278 91.5L280 91.7L282 87.9L284 88.5L286 88.2L288 87.3L290 85.1L292 86.2L294 86.0L296 88.1L298 90.1L300 92.9L302 89.5L304 89.4L306 86.3L308 87.0L310 85.5L312 86.3L314 85.8L316 87.9L318 83.2L320 79.4L322 82.6L324 83.9L326 88.4L328 83.9L330 85.0L332 84.3L334 82.9L336 84.6L338 82.4L340 85.0L342 81.6L344 79.1L346 76.3L348 71.4L350 67.2L352 59.7L354 57.8L356 59.8L358 59.3L360 61.9L362 60.8L364 63.9L366 62.6L368 58.5L370 58.2L372 49.9L374 52.2L376 55.0L378 49.8L380 50.4L382 51.4L384 53.0L386 47.9L388 51.7L390 54.0L392 57.2L394 55.8L396 56.6L398 51.6L400 53.3L402 55.5L404 54.3L406 48.7L408 53.4L410 46.5L412 53.5L414 54.8L416 53.0L418 46.1L420 47.0L422 40.9L424 35.0L426 37.4L428 42.0L430 34.1L432 37.1L434 43.3L436 46.7L438 47.7L440 44.0L442 44.6L444 38.9L446 39.2L448 40.2L450 44.3L452 44.4L454 41.7L456 43.8L458 42.1L460 50.3L462 51.5L464 54.4L466 58.4L468 53.1L470 58.2L472 58.1L474 58.3L476 56.9L478 64.0L480 64.3L482 61.8L484 65.7L486 67.1L488 69.6L490 74.2L492 70.2L494 62.9L496 63.0L498 61.7L500 68.2L502 71.9L504 73.5L506 74.7L508 71.9L510 71.4L512 70.8L514 71.3L516 67.4L518 71.7L520 65.3"/><path class="dots" d="M66 22.9h0M68 27.1h0M78 20.5h0M80 20.6h0M85 20.6h0M89 21.8h0M99 20.3h0M102 18.9h0M109 20.0h0M112 23.4h0M116 25.1h0M120 28.9h0M124 26.6h0M128 19.8h0M132 32.6h0M136 48.1h0M140 47.8h0M144 38.6h0M148 37.0h0M152 23.8h0M156 38.1h0M160 38.8h0M164 37.6h0M168 44.3h0M172 51.2h0M176 58.9h0M180 56.1h0M184 58.7h0M188 58.4h0M192 63.7h0M196 75.0h0M200 75.6h0M204 77.3h0M208 77.4h0M212 81.5h0M216 73.7h0M220 67.0h0M224 71.5h0M228 76.7h0M232 77.2h0M236 79.4h0M240 87.4h0M244 85.0h0M248 84.6h0M252 89.3h0M256 96.0h0M260 94.2h0M264 92.9h0M268 91.8h0M272 89.7h0M276 88.2h0M280 91.7h0M284 88.5h0M288 87.3h0M292 86.2h0M296 88.1h0M300 92.9h0M304 89.4h0M308 87.0h0M312 86.3h0M316 87.9h0M320 79.4h0M324 83.9h0M328 83.9h0M332 84.3h0M336 84.6h0M340 85.0h0M344 79.1h0M348 71.4h0M352 59.7h0M356 59.8h0M360 61.9h0M364 63.9h0M368 58.5h0M372 49.9h0M376 55.0h0M380 50.4h0M384 53.0h0M388 51.7h0M392 57.2h0M396 56.6h0M400 53.3h0M404 54.3h0M408 53.4h0M412 53.5h0M416 53.0h0M420 47.0h0M424 35.0h0M428 42.0h0M432 37.1h0M436 46.7h0M440 44.0h0M444 38.9h0M448 40.2h0M452 44.4h0M456 43.8h0M460 50.3h0M464 54.4h0M468 53.1h0M472 58.1h0M476 56.9h0M480 64.3h0M484 65.7h0M488 69.6h0M492 70.2h0M496 63.0h0M500 68.2h0M504 73.5h0M508 71.9h0M512 70.8h0M516 67.4h0M520 65.3h0"/></svg></a>
+</main>
+<footer><details><summary>Photo credits</summary><p>Helsinki Cathedral: <a href="https://commons.wikimedia.org/wiki/File:Tuomiokirkko_Lux24_-_Marit_Henriksson.jpg">Marit Henriksson</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cut out of its background</p><p>Sete Cidades: <a href="https://commons.wikimedia.org/wiki/File:Lagoa_das_Sete_Cidades_%2823754391082%29.jpg">Chris</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, cut out of its background</p><p>Suomenlinna: <a href="https://commons.wikimedia.org/wiki/File:Suomenlinna_Sea_Fortress_in_Winter_%E2%80%93_Helsinki%2C_Finland_%282022%29.jpg">Sandun De Silva</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped</p><p>Vila Franca islet: <a href="https://commons.wikimedia.org/wiki/File:Anel_da_Princesa.jpg">Andre Carvalho Photography</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped</p><p>Roque de los Muchachos: <a href="https://commons.wikimedia.org/wiki/File:La_Palma_-_El_Paso_-_Caldera_de_Taburiente_%2B_Roque_de_los_Muchachos_Observatory_%28Roque_de_Los_Muchachos%29_04_ies.jpg">Frank Vincentz</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, cropped</p></details></footer>
+<nav class="dock" aria-label="On this page"><a href="#helsinki">Helsinki</a><a href="#azores">São Miguel</a><a href="#lapalma">La Palma</a><a href="#market">Market</a></nav>
+<script>
+{ // the next trip first, the ones already made last; and how long there is still to wait
+const day = s => Date.parse(s + 'T00:00Z') / 864e5, now = new Date(), today = Math.floor((now - now.getTimezoneOffset() * 6e4) / 864e5), list = document.querySelector('.trips');
+const trips = [...list.children].map(li => ({ li, from: day(li.dataset.from), to: day(li.dataset.to) }));
+trips.sort((a, b) => (a.to < today) - (b.to < today) || (a.to < today ? b.to - a.to : a.from - b.from)).forEach(t => {
+  list.append(t.li); const n = t.from - today, b = document.createElement('b'); t.li.querySelector('.go').prepend(b); b.textContent = t.to < today ? 'Finished' : n > 1 ? `In ${n} days` : n === 1 ? 'Tomorrow' : `Day ${1 - n} of ${t.to - t.from + 1}`;
+});
+// the bar on a phone
+const dock = document.querySelector('.dock'), secs = [...list.children, document.querySelector('.market')]; dock.prepend(...[...list.children].map(li => dock.querySelector('[href="#' + li.id + '"]')));
+const mark = () => { const s = secs.filter(s => s.getBoundingClientRect().top < innerHeight / 2).pop() || secs[0]; dock.querySelectorAll('a').forEach(a => a.hash === '#' + s.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')) };
+addEventListener('scroll', mark, { passive: true }); mark();
+// the sections stick, so their own positions do not tell where they begin
+const go = s => scrollTo({ top: secs.slice(0, secs.indexOf(s)).reduce((h, x) => h + x.offsetHeight, 0) }), phone = matchMedia('(max-width:699px),(max-height:500px)');
+dock.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); const s = secs.find(s => '#' + s.id === a.hash); go(s); (s.matches('a') ? s : s.querySelector('a')).focus({ preventScroll: true }) });
+list.addEventListener('focusin', e => { if (phone.matches && e.target.matches(':focus-visible')) go(e.target.closest('li')) });
+}
+</script>
+</body>
+</html>
