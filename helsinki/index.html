@@ -333,10 +333,16 @@ const hid = () => big || wide.matches || cur === start ? 0 : -parseFloat(getComp
 const view = () => { const d = big && !cur.matches('[data-at~=tln]') && cur.closest('.day'); return d ? $('header', d) : cur };  // the large map shows the whole day, but Tallinn and the crossing by themselves
 const sail = $('#s-megastar');  // the step that shows the whole crossing
 
-function fit(el) {  // the camera that puts this block's box between the edges, the buttons and the dock
+function fit(el, point) {  // the camera that puts this block's box between the edges, the buttons and the dock
   W = stage.clientWidth; H = stage.clientHeight;
-  const h = hid(), [x0, y0, x1, y1] = (big && el.dataset.w || el.dataset.b).split(' ').map(Number), m = Math.min(90, W * .11);
+  const h = hid(), m = Math.min(90, W * .11);
   const [l, t, r, b] = wide.matches ? [m, Math.min(70, H * .08), Math.max(m, 66), Math.min(110, H * .25)] : big ? [40, 60, W > 600 ? 84 : 40, 150] : cur === start ? [30, 44, 44, 190] : [42, 32, 66, 32];
+  if (point) {
+    const [x, y] = point, [, , w, height] = cam || fit(el);
+    return [clamp(x - (W + l - r) * w / (2 * W), LIM[0], LIM[2] - w),
+            clamp(y - (H + h + t - b) * height / (2 * H), LIM[1], LIM[3] - height), w, height];
+  }
+  const [x0, y0, x1, y1] = (big && el.dataset.w || el.dataset.b).split(' ').map(Number);
   const s = Math.min((W - l - r) / (x1 - x0), (H - h - t - b) / (y1 - y0), wide.matches ? .95 : .62);  // pixels per metre
   return [(x0 + x1) / 2 - (l + (W - l - r) / 2) / s, (y0 + y1) / 2 - (h + t + (H - h - t - b) / 2) / s, W / s, H / s];
 }
@@ -541,12 +547,15 @@ const tell = h => { here.classList.remove('busy'); msg.innerHTML = h; clearTimeo
 here.addEventListener('click', () => {
   if (!navigator.geolocation) return tell(say('off')); here.classList.add('busy');
   navigator.geolocation.getCurrentPosition(({ coords: c }) => {
-    const x = (c.longitude - 24.94) * 55530, y = (60.165 - c.latitude) * 111415, km = Math.hypot(x, y) / 1000, port = $('[data-k=tln]', map), { x: px, y: py } = port.dataset;
+    const x = (c.longitude - 24.94) * 55530, y = (60.165 - c.latitude) * 111415, km = Math.hypot(x, y) / 1000;
     if (x < LIM[0] || x > LIM[2] || y < LIM[1] || y > LIM[3]) return tell(say('far', { km: Math.round(km) }));
-    const n = view(), abroad = n.matches('[data-at~=tln]'), b = km < 25 ? (km < 7 && !abroad ? n : start).dataset.b.split(' ').map(Number) : Math.hypot(x - px, y - py) < 25e3 ? [+px, +py, +px, +py] : [+px, -6000, +px, +py];
-    if (km >= 25) port.classList.add('by');  // beside your own dot the terminal always shows, until the next step
+    if (km >= 25) $('[data-k=tln]', map).classList.add('by');  // beside your own dot the terminal always shows, until the next step
     halt(); here.classList.remove('busy'); me.setAttribute('transform', `translate(${x} ${y})`); hide(me, false);
-    fly(fit({ dataset: { b: [Math.min(b[0], x - 60), Math.min(b[1], y - 60), Math.max(b[2], x + 60), Math.max(b[3], y + 60)].join(' ') } }), names);
+    // Pan at the current scale, centring the dot in the visible part of the map.
+    const target = fit(view(), [x, y]);
+    // Long flights normally zoom out to show the Gulf. Skip that detour for GPS.
+    if (cam && Math.hypot(target[0] - cam[0], target[1] - cam[1]) > 9 * cam[2]) { set(target); names() }
+    else fly(target, names);
   }, () => tell(say('off')), { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
 });
 
